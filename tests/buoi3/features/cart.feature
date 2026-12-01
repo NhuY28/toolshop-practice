@@ -1,12 +1,18 @@
-# B3.3 - write this feature yourself (Gherkin), then add "cart.feature" to scenarios(...) in test_b3_bdd.py
-#
-# Business rule to describe:
-#   When a shopper adds a product with a quantity, the cart line price is unit price x quantity,
-#   and the cart total is the sum of the line prices.
-#
-# Requirements:
-#   - Feature with a 3-line user story (As a / I want / So that)
-#   - One Scenario Outline with an Examples table of at least 2 rows: | product | quantity |
-#     suggested rows: Combination Pliers / 1 and Claw Hammer / 3
-#   - Steps speak business language ("I add it to the cart with quantity 3"),
-#     never UI language ("I click the button with data-test add-to-cart").
+Feature: Add products to shopping cart
+  As a customer
+  I want to add products to my shopping cart
+  So that I can review the total amount before purchasing
+
+  Scenario Outline: Add different quantities of a product to the cart
+    Given the customer is on the product listing page
+    When the customer searches for "Claw Hammer"
+    And the customer opens the "Claw Hammer" product
+    And the customer adds <quantity> units to the cart
+    Then the shopping cart contains <quantity> units of the product
+    And the line total equals the unit price multiplied by <quantity>
+    And the cart total equals the sum of the line prices
+
+    Examples:
+      | quantity |
+      | 1        |
+      | 3        |
